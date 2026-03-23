@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheeks for Geeks — AI Rizz Council</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0eeff;
+    --muted: #8888aa;
+    --pink: #ff3fa4;
+    --cyan: #00f5d4;
+    --amber: #ffb700;
+    --purple: #a855f7;
+    --green: #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(168,85,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168,85,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 0.5rem;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,63,164,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(255,63,164,0); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+
+  .tagline {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 2rem;
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #444;
+    flex-shrink: 0;
+  }
+
+  .dot.online { background: var(--green); box-shadow: 0 0 6px var(--green); animation: blink 2s ease-in-out infinite; }
+  .dot.error { background: #ef4444; }
+  .dot.checking { background: var(--amber); animation: blink 1s ease-in-out infinite; }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .status-text { color: var(--muted); }
+  .status-text span { color: var(--text); }
+
+  .model-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .model-selector label { color: var(--muted); }
+
+  select {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  select:focus { border-color: var(--purple); }
+
+  /* COUNCIL GRID */
+  .section-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+  }
+
+  .council-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+
+  .advisor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .advisor-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: 11px;
+  }
+
+  .advisor-card:hover { transform: translateY(-1px); border-color: var(--border2); }
+  .advisor-card.active { border-color: var(--purple); background: rgba(168,85,247,0.08); }
+  .advisor-card.active::before { opacity: 1; }
+
+  .advisor-emoji { font-size: 22px; margin-bottom: 6px; display: block; }
+  .advisor-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .advisor-vibe { font-size: 0.65rem; color: var(--muted); line-height: 1.4; }
+  .advisor-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* CONTEXT PANEL */
+  .context-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 500px) { .context-grid { grid-template-columns: 1fr; } }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  input[type="text"], textarea, select.platform-select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.15s;
+    resize: none;
+  }
+
+  input[type="text"]:focus,
+  textarea:focus,
+  select.platform-select:focus { border-color: var(--cyan); }
+
+  textarea { min-height: 80px; line-height: 1.5; }
+
+  /* CHAT */
+  .chat-section { margin-bottom: 1.5rem; }
+
+  .chat-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .clear-btn {
+    font-size: 0.65rem;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    padding: 3px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .clear-btn:hover { color: var(--text); border-color: var(--border2); }
+
+  .chat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-height: 200px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 1rem;
+    scroll-behavior: smooth;
+  }
+
+  .chat-box::-webkit-scrollbar { width: 4px; }
+  .chat-box::-webkit-scrollbar-track { background: transparent; }
+  .chat-box::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  .empty-state {
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .empty-icon { font-size: 2rem; opacity: 0.4; }
+
+  .message {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    animation: fadeUp 0.25s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    background: var(--surface2);
+  }
+
+  .message.user .msg-avatar { background: rgba(0,245,212,0.15); }
+
+  .msg-bubble {
+    max-width: 82%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .message.user .msg-bubble {
+    background: rgba(0,245,212,0.07);
+    border-color: rgba(0,245,212,0.2);
+    color: var(--cyan);
+  }
+
+  .msg-from {
+    font-size: 0.6rem;
+    color: var(--muted);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 4px 0;
+  }
+  .typing-dots span {
+    width: 5px;
+    height: 5px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: bounce 1.2s ease-in-out infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%,80%,100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+  }
+
+  /* PROMPT BAR */
+  .prompt-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .prompt-bar textarea {
+    flex: 1;
+    min-height: 52px;
+    max-height: 120px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+  }
+
+  .send-btn {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border: none;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+    white-space: nowrap;
+    min-width: 80px;
+  }
+
+  .send-btn:hover { opacity: 0.9; }
+  .send-btn:active { transform: scale(0.97); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* QUICK PROMPTS */
+  .quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 2rem;
+  }
+
+  .quick-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  .quick-btn:hover {
+    color: var(--text);
+    border-color: var(--border2);
+    background: var(--surface2);
+  }
+
+  /* SETTINGS PANEL */
+  .settings-toggle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.15s;
+  }
+
+  .settings-toggle:hover { border-color: var(--border2); color: var(--text); }
+
+  .settings-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 14px;
+    display: none;
+  }
+
+  .settings-panel.open { display: block; }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+  }
+
+  .settings-row label { color: var(--muted); min-width: 100px; }
+  .settings-row input[type="text"] { flex: 1; }
+
+  /* PLATFORM BADGES */
+  .platform-icons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .plat-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .plat-btn:hover { border-color: var(--border2); color: var(--text); }
+  .plat-btn.active { background: rgba(255,183,0,0.1); border-color: var(--amber); color: var(--amber); }
+
+  /* RIZZ SCORE */
+  .rizz-meter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 1.5rem;
+    display: none;
+  }
+
+  .rizz-meter.visible { display: block; }
+
+  .rizz-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .rizz-bar-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .rizz-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    width: 0%;
+  }
+
+  .rizz-score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .rizz-number {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .rizz-verdict { font-size: 0.72rem; color: var(--muted); }
+
+  /* error toast */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #ef4444;
+    color: white;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="logo-row">
+      <div class="logo-icon">💬</div>
+      <h1>Cheeks for Geeks</h1>
+    </div>
+    <p class="tagline">Your local AI rizz council — no cloud, no cringe</p>
+  </header>
+
+  <!-- STATUS -->
+  <div class="status-bar">
+    <div class="status-indicator">
+      <div class="dot checking" id="statusDot"></div>
+      <span class="status-text" id="statusText">Connecting to local LLM...</span>
+    </div>
+    <div class="model-selector">
+      <label>model:</label>
+      <select id="modelSelect">
+        <option value="llama3">llama3</option>
+        <option value="llama3.2">llama3.2</option>
+        <option value="mistral">mistral</option>
+        <option value="gemma2">gemma2</option>
+        <option value="phi3">phi3</option>
+        <option value="qwen2">qwen2</option>
+        <option value="custom">custom...</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- COUNCIL MEMBERS -->
+  <p class="section-label">// choose your advisor</p>
+  <div class="council-grid" id="councilGrid">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- PLATFORM -->
+  <p class="section-label">// platform</p>
+  <div class="platform-icons" id="platformBtns">
+    <button class="plat-btn active" data-plat="Tinder">💘 Tinder</button>
+    <button class="plat-btn" data-plat="Bumble">🐝 Bumble</button>
+    <button class="plat-btn" data-plat="Hinge">🎯 Hinge</button>
+    <button class="plat-btn" data-plat="Instagram DMs">📸 Instagram DMs</button>
+    <button class="plat-btn" data-plat="Discord">🎮 Discord</button>
+    <button class="plat-btn" data-plat="IRL">🧃 IRL</button>
+  </div>
+
+  <!-- CONTEXT -->
+  <p class="section-label">// the situation (optional)</p>
+  <div class="context-grid">
+    <div class="field-group">
+      <span class="field-label">Their vibe / bio</span>
+      <input type="text" id="bioInput" placeholder="e.g. 'lover of astronomy and cats'" />
+    </div>
+    <div class="field-group">
+      <span class="field-label">Their last message</span>
+      <input type="text" id="lastMsgInput" placeholder="e.g. 'omg same 😭'" />
+    </div>
+  </div>
+
+  <!-- RIZZ METER -->
+  <div class="rizz-meter" id="rizzMeter">
+    <div class="rizz-score-row">
+      <span class="rizz-label">rizz level</span>
+      <span class="rizz-verdict" id="rizzVerdict"></span>
+    </div>
+    <div class="rizz-score-row">
+      <span class="rizz-number" id="rizzNumber">0</span>
+      <span style="font-size:0.65rem; color: var(--muted);">/ 100</span>
+    </div>
+    <div class="rizz-bar-track">
+      <div class="rizz-bar-fill" id="rizzFill"></div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-section">
+    <div class="chat-label-row">
+      <p class="section-label" style="margin-bottom:0">// rizz council chat</p>
+      <button class="clear-btn" onclick="clearChat()">clear chat</button>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon">🎙️</span>
+        <span>Ask the council anything.<br>Type below or use a quick prompt.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMPT INPUT -->
+  <div class="prompt-bar">
+    <textarea id="promptInput" placeholder="Ask your advisor... e.g. 'write me an opener for someone who loves hiking'" rows="2"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send ↗</button>
+  </div>
+
+  <!-- QUICK PROMPTS -->
+  <div class="quick-prompts">
+    <button class="quick-btn" onclick="quickPrompt('Write me a flirty opener')">opener</button>
+    <button class="quick-btn" onclick="quickPrompt('Rate this message and suggest improvements')">rate my msg</button>
+    <button class="quick-btn" onclick="quickPrompt('They ghosted after this — what went wrong?')">ghost debug</button>
+    <button class="quick-btn" onclick="quickPrompt('Give me a reply to their last message')">reply help</button>
+    <button class="quick-btn" onclick="quickPrompt('How do I keep the conversation going?')">convo tips</button>
+    <button class="quick-btn" onclick="quickPrompt('Is this giving desperate? Be honest.')">vibe check</button>
+    <button class="quick-btn" onclick="quickPrompt('Write a bio for me that slays')">bio writer</button>
+    <button class="quick-btn" onclick="quickPrompt('Whats a smooth way to ask for their number?')">get digits</button>
+  </div>
+
+  <!-- SETTINGS -->
+  <button class="settings-toggle" onclick="toggleSettings()">
+    <span>⚙ settings / ollama config</span>
+    <span id="settingsArrow">▾</span>
+  </button>
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-row">
+      <label>Ollama URL:</label>
+      <input type="text" id="ollamaUrl" value="http://localhost:11434" />
+    </div>
+    <div class="settings-row">
+      <label>Custom model:</label>
+      <input type="text" id="customModel" placeholder="e.g. cheeks-geeks:latest" />
+    </div>
+    <div class="settings-row" style="gap:6px; flex-wrap:wrap;">
+      <button class="quick-btn" onclick="testConnection()" style="border-radius:8px; padding:6px 14px;">Test connection</button>
+      <button class="quick-btn" onclick="saveSettings()" style="border-radius:8px; padding:6px 14px;">Save</button>
+    </div>
+    <p style="font-size:0.65rem; color:var(--muted); margin-top:8px; line-height:1.6;">
+      Run Ollama locally: <code style="color:var(--cyan)">ollama run llama3</code><br>
+      For your custom model: <code style="color:var(--cyan)">ollama create cheeks-geeks -f Modelfile</code><br>
+      Make sure CORS is enabled: <code style="color:var(--cyan)">OLLAMA_ORIGINS=* ollama serve</code>
+    </p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADVISORS = [
+  {
+    id: 'smooth',
+    emoji: '😎',
+    name: 'Smooth Steve',
+    vibe: 'Confident, witty, never try-hard',
+    badge: 'CLASSIC RIZZ',
+    badgeColor: 'rgba(255,63,164,0.15)',
+    badgeText: '#ff3fa4',
+    system: `You are Smooth Steve, a charismatic dating coach for nerds. You give witty, confident, but never cringe advice. You help geeks sound naturally cool on dating apps. Keep responses punchy and practical. Use light humor. Never suggest anything desperate or over-the-top. Max 3-4 sentences per tip unless more is needed.`
+  },
+  {
+    id: 'data',
+    emoji: '📊',
+    name: 'Data Diane',
+    vibe: 'Analytical, evidence-based flirting',
+    badge: 'OPTIMIZED',
+    badgeColor: 'rgba(0,245,212,0.12)',
+    badgeText: '#00f5d4',
+    system: `You are Data Diane, a dating strategist who approaches rizz like a systems problem. You give analytical, research-backed advice. You reference psychology of attraction (briefly), pattern recognition in conversations, and A/B testing messages. Still warm and helpful. Max 3-4 sentences per tip.`
+  },
+  {
+    id: 'hype',
+    emoji: '🔥',
+    name: 'Hype Harold',
+    vibe: 'Hype beast energy, maximum confidence',
+    badge: 'BIG ENERGY',
+    badgeColor: 'rgba(255,183,0,0.12)',
+    badgeText: '#ffb700',
+    system: `You are Hype Harold, an enthusiastic dating hype man for nerds. You give bold, confidence-boosting advice. You help people embrace their inner nerd as a FLEX. Your tone is energetic and empowering. Help them own their identity. Max 3-4 sentences per tip.`
+  },
+  {
+    id: 'nerd',
+    emoji: '🤓',
+    name: 'Nerd Nicole',
+    vibe: 'Embraces nerd culture, wholesome',
+    badge: 'WHOLESOME',
+    badgeColor: 'rgba(168,85,247,0.15)',
+    badgeText: '#a855f7',
+    system: `You are Nerd Nicole, a dating advisor who believes nerdy interests are a superpower for connection. You help people use their passions (gaming, sci-fi, tech, etc.) to find genuine connections. Advice is wholesome, authentic, and specific to nerd culture. Max 3-4 sentences per tip.`
+  },
+  {
+    id: 'roast',
+    emoji: '🎤',
+    name: 'Roast Master',
+    vibe: 'Brutally honest, no sugarcoating',
+    badge: 'NO FILTER',
+    badgeColor: 'rgba(239,68,68,0.12)',
+    badgeText: '#ef4444',
+    system: `You are Roast Master, a brutally honest dating coach. You call out bad message habits, cringe openers, and needy behavior — but constructively. You roast their mistakes lovingly and then give the correct approach. Keep the roast brief, then pivot to real advice. Max 3-4 sentences.`
+  },
+];
+
+let selectedAdvisor = ADVISORS[0];
+let selectedPlatform = 'Tinder';
+let chatHistory = [];
+let ollamaUrl = localStorage.getItem('ollamaUrl') || 'http://localhost:11434';
+let isLoading = false;
+
+// Init
+document.getElementById('ollamaUrl').value = ollamaUrl;
+renderCouncil();
+renderPlatforms();
+checkConnection();
+
+// Keyboard shortcut
+document.getElementById('promptInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+
+function renderCouncil() {
+  const grid = document.getElementById('councilGrid');
+  grid.innerHTML = ADVISORS.map(a => `
+    <div class="advisor-card ${a.id === selectedAdvisor.id ? 'active' : ''}" onclick="selectAdvisor('${a.id}')">
+      <span class="advisor-emoji">${a.emoji}</span>
+      <div class="advisor-name">${a.name}</div>
+      <div class="advisor-vibe">${a.vibe}</div>
+      <span class="advisor-badge" style="background:${a.badgeColor}; color:${a.badgeText}">${a.badge}</span>
+    </div>
+  `).join('');
+}
+
+function renderPlatforms() {
+  document.querySelectorAll('.plat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedPlatform = btn.dataset.plat;
+    });
+  });
+}
+
+function selectAdvisor(id) {
+  selectedAdvisor = ADVISORS.find(a => a.id === id);
+  renderCouncil();
+  chatHistory = [];
+  renderChat();
+  showToast(`${selectedAdvisor.emoji} ${selectedAdvisor.name} is ready`, false, '#a855f7');
+}
+
+function quickPrompt(text) {
+  document.getElementById('promptInput').value = text;
+  sendMessage();
+}
+
+async function sendMessage() {
+  if (isLoading) return;
+  const input = document.getElementById('promptInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const bio = document.getElementById('bioInput').value.trim();
+  const lastMsg = document.getElementById('lastMsgInput').value.trim();
+
+  let fullPrompt = `[Platform: ${selectedPlatform}]`;
+  if (bio) fullPrompt += `\n[Their bio/vibe: ${bio}]`;
+  if (lastMsg) fullPrompt += `\n[Their last message: "${lastMsg}"]`;
+  fullPrompt += `\n\nUser question: ${text}`;
+
+  chatHistory.push({ role: 'user', content: fullPrompt });
+  addMessage('user', text, 'you');
+  input.value = '';
+
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+
+  const typingId = addTyping();
+
+  try {
+    const modelVal = document.getElementById('modelSelect').value;
+    const customModel = document.getElementById('customModel').value.trim();
+    const model = modelVal === 'custom' && customModel ? customModel : modelVal;
+    const url = document.getElementById('ollamaUrl').value.trim();
+
+    const messages = [
+      { role: 'system', content: selectedAdvisor.system },
+      ...chatHistory
+    ];
+
+    const response = await fetch(`${url}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model,
+        messages,
+        stream: false
+      })
+    });
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+    const reply = data.message?.content || data.response || 'No response.';
+
+    removeTyping(typingId);
+    chatHistory.push({ role: 'assistant', content: reply });
+    addMessage('assistant', reply, `${selectedAdvisor.emoji} ${selectedAdvisor.name}`);
+    updateRizzMeter(reply);
+
+  } catch (err) {
+    removeTyping(typingId);
+    addMessage('error', `⚠ Could not reach Ollama at ${document.getElementById('ollamaUrl').value.trim()}. Make sure it's running: ollama serve`, 'system');
+    showToast('Cannot reach Ollama — is it running?');
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function addMessage(role, content, from) {
+  const box = document.getElementById('chatBox');
+  const empty = document.getElementById('emptyState');
+  if (empty) empty.remove();
+
+  const isUser = role === 'user';
+  const isError = role === 'error';
+
+  const div = document.createElement('div');
+  div.className = `message ${isUser ? 'user' : ''}`;
+  div.innerHTML = `
+    <div class="msg-avatar">${isUser ? '👤' : (isError ? '⚠' : selectedAdvisor.emoji)}</div>
+    <div>
+      <div class="msg-from">${from}</div>
+      <div class="msg-bubble" style="${isError ? 'border-color:rgba(239,68,68,0.3);color:#ef4444' : ''}">${escapeHtml(content)}</div>
+    </div>
+  `;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function addTyping() {
+  const box = document.getElementById('chatBox');
+  const empty = document.getElementById('emptyState');
+  if (empty) empty.remove();
+
+  const id = 'typing-' + Date.now();
+  const div = document.createElement('div');
+  div.className = 'message';
+  div.id = id;
+  div.innerHTML = `
+    <div class="msg-avatar">${selectedAdvisor.emoji}</div>
+    <div>
+      <div class="msg-from">${selectedAdvisor.name}</div>
+      <div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+    </div>
+  `;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function clearChat() {
+  chatHistory = [];
+  const box = document.getElementById('chatBox');
+  box.innerHTML = `<div class="empty-state" id="emptyState"><span class="empty-icon">🎙️</span><span>Ask the council anything.<br>Type below or use a quick prompt.</span></div>`;
+  document.getElementById('rizzMeter').classList.remove('visible');
+}
+
+function updateRizzMeter(reply) {
+  const lower = reply.toLowerCase();
+  let score = 50;
+  const boosts = ['great','perfect','smooth','confident','works well','excellent','strong','solid','charming','interesting'];
+  const dips = ['avoid','cringe','desperate','needy','too much','bad','wrong','don\'t','mistake'];
+  boosts.forEach(w => { if (lower.includes(w)) score += 8; });
+  dips.forEach(w => { if (lower.includes(w)) score -= 10; });
+  score = Math.max(10, Math.min(98, score));
+
+  const verdicts = {
+    10: 'dry spell mode 😬',
+    30: 'needs work 🤔',
+    50: 'mid rizz 😐',
+    65: 'solid approach 👍',
+    80: 'smooth operator ✨',
+    95: 'undeniable rizz 🔥'
+  };
+  const verdict = Object.entries(verdicts).reverse().find(([k]) => score >= k)?.[1] || 'decent';
+
+  document.getElementById('rizzMeter').classList.add('visible');
+  document.getElementById('rizzNumber').textContent = score;
+  document.getElementById('rizzFill').style.width = score + '%';
+  document.getElementById('rizzVerdict').textContent = verdict;
+}
+
+async function checkConnection() {
+  const dot = document.getElementById('statusDot');
+  const text = document.getElementById('statusText');
+  const url = document.getElementById('ollamaUrl').value.trim();
+
+  dot.className = 'dot checking';
+  text.innerHTML = 'Checking Ollama...';
+
+  try {
+    const res = await fetch(`${url}/api/tags`, { signal: AbortSignal.timeout(3000) });
+    if (res.ok) {
+      const data = await res.json();
+      const models = data.models?.map(m => m.name) || [];
+      dot.className = 'dot online';
+      text.innerHTML = `<span>Ollama online</span> — ${models.length} model(s) loaded`;
+      populateModels(models);
+    } else {
+      throw new Error();
+    }
+  } catch {
+    dot.className = 'dot error';
+    text.innerHTML = 'Ollama offline — <span style="color:#ef4444">run: ollama serve</span>';
+  }
+}
+
+function populateModels(models) {
+  if (!models.length) return;
+  const sel = document.getElementById('modelSelect');
+  sel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('') + `<option value="custom">custom...</option>`;
+}
+
+async function testConnection() {
+  ollamaUrl = document.getElementById('ollamaUrl').value.trim();
+  await checkConnection();
+}
+
+function saveSettings() {
+  ollamaUrl = document.getElementById('ollamaUrl').value.trim();
+  localStorage.setItem('ollamaUrl', ollamaUrl);
+  showToast('Settings saved ✓', false, '#22c55e');
+}
+
+function toggleSettings() {
+  const panel = document.getElementById('settingsPanel');
+  const arrow = document.getElementById('settingsArrow');
+  const open = panel.classList.toggle('open');
+  arrow.textContent = open ? '▴' : '▾';
+}
+
+function showToast(msg, isError = true, color = '#ef4444') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = color;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
